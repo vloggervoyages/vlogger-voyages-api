@@ -18,6 +18,7 @@ public class EnquiryResolver {
     private final EnquiryService enquiryService;
 
     @QueryMapping
+    @org.springframework.security.access.prepost.PreAuthorize("hasAnyRole('ADMIN', 'SALES')")
     public List<Enquiry> enquiries() {
         return enquiryService.getAll();
     }
