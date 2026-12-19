@@ -40,7 +40,7 @@ class AuthTokenServiceTest {
 
         var decoded = decoder.decode(tokenService.issueAccessToken(staff));
 
-        assertEquals("vlogger-voyages-api", decoded.getIssuer().toString());
+        assertEquals("vlogger-voyages-api", decoded.getClaimAsString("iss"));
         assertEquals("sales@example.com", decoded.getSubject());
         assertEquals("Sales User", decoded.getClaimAsString("name"));
         assertEquals(List.of("SALES"), decoded.getClaimAsStringList("roles"));
